@@ -81,7 +81,7 @@ repos:
         exclude: CHANGELOG\.md$
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 65a98ad24785171245d47d726b8ed873bac17a57 # frozen: 44.263.6
+    rev: 39c9e7cbad423194612ce50ebb00bd43bec4b6e6 # frozen: 45.4.0
     hooks:
       - id: renovate-config-validator
         args: [--strict]
