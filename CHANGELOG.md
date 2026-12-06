@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/Sthirs/careto/compare/v1.5.1...v1.6.0) (2026-12-06)
+
+
+### Features
+
+* **dishes:** search dishes by name on the Dishes screen ([#57](https://github.com/Sthirs/careto/issues/57)) ([5919997](https://github.com/Sthirs/careto/commit/59199972c1c05181609e3b1ae33f9c200d8d01e6))
+
 ## [1.5.1](https://github.com/Sthirs/careto/compare/v1.5.0...v1.5.1) (2026-12-06)
 
 
