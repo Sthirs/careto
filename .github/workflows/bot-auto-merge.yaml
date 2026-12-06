@@ -19,7 +19,11 @@ permissions:
 
 jobs:
   approve-and-auto-merge:
-    if: contains(fromJSON('["renovate[bot]", "dependabot[bot]"]'), github.event.pull_request.user.login)
+    # Only when the bot opened the PR AND triggered this event: a push by anyone
+    # else to a bot branch must not be auto-approved.
+    if: >-
+      contains(fromJSON('["renovate[bot]", "dependabot[bot]"]'), github.event.pull_request.user.login)
+      && github.actor == github.event.pull_request.user.login
     runs-on: ubuntu-latest
 
     steps:
