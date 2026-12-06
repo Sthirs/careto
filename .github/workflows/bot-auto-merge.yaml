@@ -6,7 +6,8 @@ name: Bot auto-merge
 # once every required status check is green.
 #
 # Requires the repo Actions setting "Allow GitHub Actions to create and approve
-# pull requests" to be enabled.
+# pull requests" to be enabled, and MY_RELEASE_PLEASE_TOKEN to be available as
+# a Dependabot secret.
 
 on:
   pull_request:
@@ -33,11 +34,13 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Merges enabled with GITHUB_TOKEN do not trigger push workflows on main;
-      # release-please picks the change up on the next push.
+      # Merges enabled with GITHUB_TOKEN do not trigger push workflows on main
+      # (release-please, tests), so auto-merge is enabled with a PAT instead.
+      # Dependabot-triggered runs only see Dependabot secrets: the token must
+      # also be stored under Settings > Secrets and variables > Dependabot.
       - name: Enable auto-merge (Dependabot)
         if: github.event.pull_request.user.login == 'dependabot[bot]'
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.MY_RELEASE_PLEASE_TOKEN }}
