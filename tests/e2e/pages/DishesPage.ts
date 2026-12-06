@@ -32,6 +32,22 @@ export class DishesPage {
     );
   }
 
+  searchField() {
+    return this.page.getByRole('textbox', { name: 'Search dishes' });
+  }
+
+  async search(text: string): Promise<void> {
+    await this.searchField().fill(text);
+  }
+
+  async clearSearch(): Promise<void> {
+    await this.page.getByRole('button', { name: 'Clear search' }).click();
+  }
+
+  searchStatus() {
+    return this.page.getByTestId('dish-search-status');
+  }
+
   card(name: string) {
     return this.page.locator(`[data-testid="dish-card"][data-dish-name="${name}"]`);
   }

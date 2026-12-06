@@ -105,6 +105,12 @@ const confirmDelete = async () => {
 };
 
 onMounted(async () => {
+  // "Create “…”" from the Dishes search starts the new dish with its name.
+  const prefill = route.query.name;
+  // Collapsed and capped like the backend, so an over-long search still saves.
+  if (!isEdit.value && typeof prefill === 'string' && prefill.trim()) {
+    name.value = prefill.trim().replace(/\s+/g, ' ').slice(0, 80);
+  }
   try {
     await Promise.all([form.load(), loadCatalog(), loadItems()]);
   } catch {

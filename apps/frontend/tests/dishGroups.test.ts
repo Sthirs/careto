@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupDishes, isPaused } from '@/lib/dishGroups';
+import { filterDishGroups, groupDishes, isPaused } from '@/lib/dishGroups';
 import type { Dish } from '@/types/dish';
 
 const dish = (id: string, overrides: Partial<Dish> = {}): Dish => ({
@@ -61,5 +61,42 @@ describe('groupDishes', () => {
     expect(isPaused(dish('a', { pausedUntil: '2026-10-27' }), '2026-10-26')).toBe(true);
     expect(isPaused(dish('a', { pausedUntil: '2026-10-26' }), '2026-10-26')).toBe(false);
     expect(isPaused(dish('a'), '2026-10-26')).toBe(false);
+  });
+});
+
+describe('filterDishGroups', () => {
+  const groups = groupDishes(
+    [
+      dish('Pollo al limone'),
+      dish('Pasta al pomodoro', { inList: true }),
+      dish('Penne all\'arrabbiata', { lastAddedAt: '2026-09-01T10:00:00Z' }),
+      dish('Lasagna', { pausedUntil: '2999-01-01' }),
+      dish('Caffè latte'),
+    ],
+    '2026-10-26',
+    'en',
+  );
+
+  it('keeps every dish for a blank query', () => {
+    expect(filterDishGroups(groups, '   ')).toEqual(groups);
+  });
+
+  it('matches case- and accent-insensitively, in every section', () => {
+    expect(ids(filterDishGroups(groups, 'CAFFE').suggested)).toEqual(['Caffè latte']);
+    const la = filterDishGroups(groups, 'la');
+    expect(ids(la.paused)).toEqual(['Lasagna']);
+    expect(ids(la.inList)).toEqual([]);
+  });
+
+  it('matches word prefixes and keeps each section in its own order', () => {
+    const p = filterDishGroups(groups, 'p');
+    expect(ids(p.inList)).toEqual(['Pasta al pomodoro']);
+    // Rotation order: never added first, then least recently added.
+    expect(ids(p.suggested)).toEqual(['Pollo al limone', "Penne all'arrabbiata"]);
+    expect(ids(filterDishGroups(groups, 'al lim').suggested)).toEqual(['Pollo al limone']);
+  });
+
+  it('returns empty sections when nothing matches', () => {
+    expect(filterDishGroups(groups, 'sushi')).toEqual({ inList: [], suggested: [], paused: [] });
   });
 });
