@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { flushPromises, mount } from '@vue/test-utils';
+import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 
 import DishesView from '@/views/DishesView.vue';
@@ -41,7 +41,7 @@ const dish = (id: string, overrides: Partial<Dish> = {}): Dish => ({
 let dishes: Dish[];
 
 const mountView = async () => {
-  const wrapper = mount(DishesView, { global: { plugins: [i18n] }, attachTo: document.body });
+  const wrapper = mount(DishesView, { global: { plugins: [i18n], stubs: { RouterLink: RouterLinkStub } }, attachTo: document.body });
   await flushPromises();
   return wrapper;
 };
@@ -115,5 +115,72 @@ describe('DishesView', () => {
     expect(api.patch).toHaveBeenCalledWith('/lists/list-1/dishes/Lasagna', { pausedUntil: null });
     expect(names(wrapper, 'dishes-suggested')).toEqual(['Lasagna']);
     expect(wrapper.find('[data-testid="paused-dishes"]').exists()).toBe(false);
+  });
+
+  describe('search', () => {
+    const search = async (wrapper: Awaited<ReturnType<typeof mountView>>, text: string) => {
+      await wrapper.find('#dish-search').setValue(text);
+      await flushPromises();
+    };
+
+    beforeEach(() => {
+      dishes = [
+        dish('Pasta al pomodoro', { inList: true }),
+        dish('Pollo al limone'),
+        dish('Minestrone'),
+        dish('Lasagna', { pausedUntil: '2999-01-01' }),
+      ];
+    });
+
+    it('narrows each section, hides the empty ones and says how many match', async () => {
+      const wrapper = await mountView();
+      expect(wrapper.find('[data-testid="dish-search-status"]').exists()).toBe(false);
+
+      await search(wrapper, 'POLLO');
+      expect(wrapper.find('[data-testid="dishes-in-list"]').exists()).toBe(false);
+      expect(names(wrapper, 'dishes-suggested')).toEqual(['Pollo al limone']);
+      expect(wrapper.find('[data-testid="paused-dishes"]').exists()).toBe(false);
+      expect(wrapper.find('[data-testid="dish-search-status"]').text()).toBe('1 dish found');
+
+      await search(wrapper, 'p');
+      expect(names(wrapper, 'dishes-in-list')).toEqual(['Pasta al pomodoro']);
+      expect(wrapper.find('[data-testid="dish-search-status"]').text()).toBe('2 dishes found');
+
+      await wrapper.find('button[aria-label="Clear search"]').trigger('click');
+      await flushPromises();
+      expect(names(wrapper, 'dishes-suggested')).toEqual(['Minestrone', 'Pollo al limone']);
+      expect(wrapper.find('[data-testid="paused-dishes"]').exists()).toBe(true);
+      expect(wrapper.find('[data-testid="dish-search-status"]').exists()).toBe(false);
+    });
+
+    it('opens Paused while searching, even when it was collapsed', async () => {
+      const wrapper = await mountView();
+      await wrapper.find('[data-testid="paused-dishes"] button[aria-expanded]').trigger('click');
+      expect(names(wrapper, 'paused-dishes')).toEqual([]);
+
+      await search(wrapper, 'lasa');
+      expect(names(wrapper, 'paused-dishes')).toEqual(['Lasagna']);
+
+      await search(wrapper, '');
+      expect(names(wrapper, 'paused-dishes')).toEqual([]);
+    });
+
+    it('offers to create the typed dish when nothing matches', async () => {
+      const wrapper = await mountView();
+      await search(wrapper, '  Sushi ');
+
+      const empty = wrapper.find('[data-testid="dish-search-empty"]');
+      expect(empty.text()).toContain('No dishes match “Sushi”');
+      const create = empty.findComponent(RouterLinkStub);
+      expect(create.text()).toBe('Create “Sushi”');
+      expect(create.props('to')).toEqual({
+        name: 'list-dish-new',
+        params: { id: 'list-1' },
+        query: { name: 'Sushi' },
+      });
+      expect(wrapper.find('[data-testid="dish-search-status"]').text()).toBe('0 dishes found');
+      expect(wrapper.find('[data-testid="dishes-in-list"]').exists()).toBe(false);
+      expect(wrapper.find('[data-testid="dishes-suggested"]').exists()).toBe(false);
+    });
   });
 });

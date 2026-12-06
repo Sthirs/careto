@@ -16,7 +16,7 @@ const CATALOG = {
   ],
 };
 
-const route = { name: 'list-dish-new', params: { id: 'list-1' } as Record<string, string>, meta: {}, query: {}, path: '/x' };
+const route = { name: 'list-dish-new', params: { id: 'list-1' } as Record<string, string>, meta: {}, query: {} as Record<string, string>, path: '/x' };
 const router = { push: vi.fn(), replace: vi.fn(), back: vi.fn(), resolve: vi.fn(() => ({ fullPath: '/lists/list-1/dishes' })), afterEach: () => () => {}, options: { history: { state: {} } } };
 
 vi.mock('@/lib/api', () => ({
@@ -55,6 +55,7 @@ describe('DishFormView', () => {
     resetItemCatalogCache();
     route.name = 'list-dish-new';
     route.params = { id: 'list-1' };
+    route.query = {};
     vi.mocked(api.get).mockImplementation(((url: string) => {
       if (url === '/catalog') return Promise.resolve({ data: CATALOG });
       if (url.endsWith('/items')) return Promise.resolve({ data: { sectionOrder: [], items: [], customItems: [] } });
@@ -92,6 +93,12 @@ describe('DishFormView', () => {
 
     await wrapper.find('#dish-name').setValue('   ');
     expect(saveButton(wrapper).attributes('disabled')).toBeDefined();
+  });
+
+  it('starts a new dish with the name typed in the Dishes search', async () => {
+    route.query = { name: ' Sushi ' };
+    const wrapper = await mountView();
+    expect((wrapper.find('#dish-name').element as HTMLInputElement).value).toBe('Sushi');
   });
 
   it('marks a picked ingredient as added and creates the dish', async () => {
@@ -142,6 +149,7 @@ describe('DishFormView', () => {
   it('edits an existing dish and shows its pause', async () => {
     route.name = 'list-dish';
     route.params = { id: 'list-1', dishId: 'd1' };
+    route.query = { name: 'Ignored in edit mode' };
     vi.mocked(api.put).mockResolvedValue({ data: {} });
     const wrapper = await mountView();
 

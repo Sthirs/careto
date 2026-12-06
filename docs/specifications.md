@@ -53,6 +53,7 @@ Careto is an application that autofill the grocery list based on the user's pref
 - Taking a dish off the list removes the ingredients it added that are still to buy and that no other dish needs; items added by hand stay.
 - Putting a bought ingredient back to buy right after buying it (a mistaken tap) puts its dish back in the list; putting it back later from "Last used" counts as adding it by hand.
 - Suggested dishes are those neither in the list nor paused, the least recently added first.
+- The dishes screen can search dishes by name. While searching, each section shows only the matching dishes and sections with no match are hidden; when no dish matches, the typed name can start a new dish.
 - Deleting a dish keeps on the list the items it added.
 
 ### Week plan

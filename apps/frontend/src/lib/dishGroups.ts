@@ -1,3 +1,4 @@
+import { foldText, matchScore } from '@/lib/itemSearch';
 import type { Dish } from '@/types/dish';
 
 export type DishGroups = { inList: Dish[]; suggested: Dish[]; paused: Dish[] };
@@ -32,4 +33,15 @@ export function groupDishes(dishes: Dish[], todayIso: string, locale: string): D
     });
 
   return { inList, suggested, paused };
+}
+
+/**
+ * The sections narrowed to the dishes whose name matches `query` (case- and
+ * accent-insensitive, as the item search). Each section keeps its own order;
+ * a blank query keeps every dish.
+ */
+export function filterDishGroups(groups: DishGroups, query: string): DishGroups {
+  if (!foldText(query)) return groups;
+  const matching = (dishes: Dish[]) => dishes.filter((dish) => matchScore(dish.name, query) !== null);
+  return { inList: matching(groups.inList), suggested: matching(groups.suggested), paused: matching(groups.paused) };
 }

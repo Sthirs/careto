@@ -105,6 +105,9 @@ const confirmDelete = async () => {
 };
 
 onMounted(async () => {
+  // "Create “…”" from the Dishes search starts the new dish with its name.
+  const prefill = route.query.name;
+  if (!isEdit.value && typeof prefill === 'string' && prefill.trim()) name.value = prefill.trim();
   try {
     await Promise.all([form.load(), loadCatalog(), loadItems()]);
   } catch {
