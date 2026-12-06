@@ -101,6 +101,13 @@ describe('DishFormView', () => {
     expect((wrapper.find('#dish-name').element as HTMLInputElement).value).toBe('Sushi');
   });
 
+  it('collapses spaces and caps a prefilled name at 80 characters', async () => {
+    route.query = { name: `Sushi   ${'x'.repeat(100)}` };
+    const wrapper = await mountView();
+    const value = (wrapper.find('#dish-name').element as HTMLInputElement).value;
+    expect(value).toBe(`Sushi ${'x'.repeat(74)}`);
+  });
+
   it('marks a picked ingredient as added and creates the dish', async () => {
     vi.mocked(api.post).mockResolvedValue({ data: { dish: { id: 'd9' } } });
     const wrapper = await mountView();
