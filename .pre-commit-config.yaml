@@ -52,7 +52,7 @@ repos:
       - id: shellcheck
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4 # frozen: v0.17.7
     hooks:
       - id: ruff-check
         args:
@@ -60,7 +60,7 @@ repos:
       - id: ruff-format
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: a4082238db3c89d91d857df2399780762c2cdf73 # frozen: 0.13.13
+    rev: 2eebb15a678f00f4bbce9fd2eea72aa5213b3dbd # frozen: 0.13.15
     hooks:
       - id: uv-lock
 
@@ -70,7 +70,7 @@ repos:
       - id: ansible-lint
 
   - repo: https://github.com/hadolint/hadolint
-    rev: 2eece55955ced00200be9729e9728cb7dacca505 # frozen: v2.15.1
+    rev: 362774a60f0f9bec4aabb7c6c367a7c40630ee00 # frozen: v2.16.1
     hooks:
       - id: hadolint-docker
 
@@ -81,7 +81,7 @@ repos:
         exclude: CHANGELOG\.md$
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 9cd5af5db9baff27748b7a2c4acc190d6a8fe4ea # frozen: 45.16.2
+    rev: bc0c698fec91146757ec96ff7a58f8b62aae5566 # frozen: 45.35.0
     hooks:
       - id: renovate-config-validator
         args: [--strict]
