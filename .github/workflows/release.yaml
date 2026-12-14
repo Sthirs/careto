@@ -11,7 +11,7 @@ env:
   IMAGE_OWNER: sthirs
   REPO_NAME: careto
   # renovate: datasource=github-releases depName=helm/helm
-  HELM_VERSION: v4.3.2
+  HELM_VERSION: v4.3.3
 
 permissions:
   contents: read
