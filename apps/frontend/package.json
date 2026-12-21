@@ -14,11 +14,11 @@
     "@fontsource-variable/nunito": "5.3.1",
     "@popperjs/core": "2.11.8",
     "axios": "1.22.0",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "v-calendar": "3.1.2",
     "vue": "3.5.47",
     "vue-i18n": "11.5.2",
-    "vue-router": "5.7.1"
+    "vue-router": "5.7.5"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -42,7 +42,7 @@
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.2",
     "vue-eslint-parser": "10.5.1",
-    "vue-tsc": "3.4.2",
+    "vue-tsc": "3.4.3",
     "workbox-precaching": "7.4.1",
     "workbox-routing": "7.4.1"
   }
