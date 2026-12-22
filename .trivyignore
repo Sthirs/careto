@@ -1,0 +1,16 @@
+# Accepted LOW severity findings from `trivy config`.
+
+# Kubernetes ignores the Docker HEALTHCHECK instruction.
+DS-0026
+
+# CPU/memory requests and limits are left to each deployment, through the
+# `resources` values of the Helm chart (empty by default).
+KSV-0011
+KSV-0015
+KSV-0016
+KSV-0018
+
+# The containers run as the non-root UID/GID defined by their images
+# (nginx 101, postgres 70, backend 1001), which are below 10000.
+KSV-0020
+KSV-0021
