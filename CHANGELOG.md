@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/Sthirs/careto/compare/v1.6.1...v1.6.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update minor and patch updates ([#68](https://github.com/Sthirs/careto/issues/68)) ([2c02ad9](https://github.com/Sthirs/careto/commit/2c02ad9c237d89320813e1847b422e35f5d96c8b))
+
 ## [1.6.1](https://github.com/Sthirs/careto/compare/v1.6.0...v1.6.1) (2026-12-22)
 
 
